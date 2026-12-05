@@ -1,0 +1,514 @@
+/* css/soft.css — PROFESSIONAL design system */
+/* Clean, corporate, trustworthy. No childish shapes or pastel colors. */
+
+/* ===== CSS variables — light (professional) ===== */
+:root {
+  --nav-h: 72px;
+
+  --sec-bg: #F8F9FA;
+  --sec-surface: #FFFFFF;
+  --sec-ink: #0F172A;
+  --sec-muted: #64748B;
+  --sec-accent: #2563EB;
+
+  --sh-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --sh-1: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --sh-lift: 0 20px 50px rgba(15, 23, 42, 0.12);
+  --sh-col: rgba(15, 23, 42, 0.06);
+}
+
+/* ===== CSS variables — dark (professional) ===== */
+:root[data-theme="dark"] {
+  --sec-bg: #0F172A;
+  --sec-surface: #1E293B;
+  --sec-ink: #F1F5F9;
+  --sec-muted: #94A3B8;
+  --sec-accent: #3B82F6;
+
+  --sh-soft: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --sh-1: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --sh-lift: 0 20px 50px rgba(0, 0, 0, 0.55);
+  --sh-col: rgba(0, 0, 0, 0.35);
+}
+
+/* ===== Section accent overrides (professional, muted) ===== */
+#hero { --sec-accent: #2563EB; }
+#about { --sec-accent: #059669; }
+#formation { --sec-accent: #7C3AED; }
+#competences { --sec-accent: #0891B2; }
+#projets { --sec-accent: #B91C1C; }
+#activites { --sec-accent: #D97706; }
+#certifications { --sec-accent: #7C3AED; }
+#contact { --sec-accent: #0891B2; }
+
+/* ===== Base body/page ===== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--sec-bg);
+  color: var(--sec-ink);
+  line-height: 1.6;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+.section {
+  padding-top: calc(var(--nav-h) + clamp(32px, 6vw, 80px));
+  padding-bottom: 70px;
+  scroll-margin-top: var(--nav-h);
+  position: relative;
+  min-height: auto;
+}
+
+/* ===== Professional reusable components (sf- prefix) ===== */
+.sf-card {
+  background: var(--sec-surface);
+  border-radius: 16px;
+  box-shadow: var(--sh-soft);
+  border-width: 0;
+}
+
+.sf-btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  border-radius: 10px;
+  border-width: 0;
+  background: var(--sec-accent);
+  color: #FFFFFF;
+  padding: 12px 28px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+:root[data-theme="dark"] .sf-btn {
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+}
+
+.sf-btn:hover {
+  background: color-mix(in srgb, var(--sec-accent) 88%, #000 12%);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+}
+
+.sf-btn:active {
+  transform: scale(0.97);
+}
+
+.sf-btn:focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+.sf-btn-outline {
+  background: transparent;
+  color: var(--sec-accent);
+  box-shadow: inset 0 0 0 2px var(--sec-accent);
+}
+
+.sf-btn-outline:hover {
+  background: color-mix(in srgb, var(--sec-accent) 12%, transparent);
+}
+
+.sf-chip {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  border-width: 0;
+  background: color-mix(in srgb, var(--sec-accent) 10%, transparent);
+  color: var(--sec-accent);
+  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sf-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  color: var(--sec-ink);
+  line-height: 1.2;
+}
+
+.sf-blob {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ===== Base image rule — clear, never cropped ===== */
+img.photo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 70vh;
+  margin-inline: auto;
+  object-fit: contain;
+  border-radius: 24px;
+  box-shadow: var(--sh-1);
+  border-width: 0;
+  filter: none;
+  opacity: 1;
+}
+
+img.photo-thumb {
+  display: block;
+  width: auto;
+  height: 72px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 12px;
+  border-width: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  opacity: 1;
+}
+
+/* Never upscale beyond natural width */
+img.photo[height][width] {
+  max-width: 100%;
+}
+
+/* ===== Album stage (professional, clean) ===== */
+.album-stage {
+  position: relative;
+  background: var(--sec-surface);
+  border-radius: 20px;
+  box-shadow: var(--sh-soft);
+  border-width: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.album-photo-frame {
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--sec-bg);
+  padding: 6px;
+  display: inline-flex;
+  justify-content: center;
+  box-shadow: none;
+  border-width: 0;
+}
+
+.album-nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  pointer-events: none;
+}
+
+.album-nav .album-btn {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border-width: 0;
+  background: var(--sec-surface);
+  color: var(--sec-ink);
+  box-shadow: var(--sh-soft);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.album-nav .album-btn:focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+.album-caption {
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--sec-ink);
+  margin: 0;
+}
+
+.album-caption .album-count {
+  font-weight: 500;
+  color: var(--sec-muted);
+}
+
+.album-thumbs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.album-thumb {
+  height: 72px;
+  width: auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border-width: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  opacity: 0.7;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  background: var(--sec-bg);
+  border-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.album-thumb.is-active {
+  opacity: 1;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+}
+
+.album-thumb:focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+.album-stage.single .album-nav,
+.album-stage.single .album-thumbs {
+  display: none;
+}
+
+.album-placeholder {
+  width: 100%;
+  max-width: 460px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--sec-accent) 12%, transparent);
+  box-shadow: var(--sh-soft);
+  border-width: 0;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.album-placeholder svg {
+  width: 44px;
+  height: 44px;
+  opacity: 0.5;
+  border-width: 0;
+}
+
+.album-placeholder p {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--sec-ink);
+}
+
+/* ===== Viewer (lightbox) — professional ===== */
+.album-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border-width: 0;
+}
+
+:root[data-theme="dark"] .album-viewer {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.album-viewer.is-open {
+  display: flex;
+}
+
+.album-viewer-inner {
+  position: relative;
+  max-width: 94vw;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.album-viewer-img-wrap {
+  position: relative;
+  max-height: 88vh;
+  max-width: 90vw;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--sh-lift);
+  border-width: 0;
+  background: var(--sec-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.album-viewer-img {
+  width: auto;
+  height: auto;
+  max-width: 94vw;
+  max-height: 88vh;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  border-width: 0;
+  filter: none;
+  opacity: 1;
+  border-radius: 20px;
+}
+
+.album-viewer-nav {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translatey(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 26px;
+  pointer-events: none;
+}
+
+.album-viewer-nav .sf-btn {
+  pointer-events: auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  border-width: 0;
+  background: var(--sec-surface);
+  color: var(--sec-ink);
+  box-shadow: var(--sh-soft);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.album-viewer-nav .sf-btn:focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+.album-viewer-caption {
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--sec-ink);
+  margin: 0;
+}
+
+.album-viewer-caption .album-viewer-count {
+  font-weight: 500;
+  color: var(--sec-muted);
+}
+
+.album-viewer-thumbs {
+  display: flex;
+  gap: 10px;
+  padding-top: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.album-viewer-thumb {
+  height: 72px;
+  width: auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border-width: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  opacity: 0.7;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  background: var(--sec-bg);
+  border-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.album-viewer-thumb.is-active {
+  opacity: 1;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+}
+
+.album-viewer-thumb img {
+  display: block;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 12px;
+  border-width: 0;
+}
+
+.album-viewer-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border-width: 0;
+  background: var(--sec-surface);
+  color: var(--sec-ink);
+  box-shadow: var(--sh-soft);
+  cursor: pointer;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1210;
+}
+
+.album-viewer-close:focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-thumb,
+  .album-viewer-thumb {
+    transition: none;
+  }
+  .album-nav .album-btn {
+    transition: none;
+  }
+}

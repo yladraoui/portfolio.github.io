@@ -1,0 +1,87 @@
+/* css/base.css — global foundation (shared reset, --nav-h, reveal, focus) */
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --nav-h: 72px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: inherit;
+  line-height: 1.5;
+  background: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Scroll reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: var(--d, 0s);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Bootstrap overrides: no borders on Modal */
+.modal-content,
+.modal-header,
+.modal-footer,
+.btn-close {
+  border: 0;
+  box-shadow: none;
+}
+
+/* Footer (neutral, small) */
+.site-footer {
+  padding: 34px 16px 70px 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-family: 'Nunito', sans-serif;
+  color: var(--sec-muted);
+  border-width: 0;
+}

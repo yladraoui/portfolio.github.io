@@ -1,0 +1,137 @@
+/* css/competences.css — SKILLS professional category cards with inline details */
+
+.skills-section { overflow-x: hidden; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+@media (max-width: 767.98px) {
+  .skills-grid { grid-template-columns: 1fr; }
+}
+
+.skill-card {
+  position: relative;
+  border-radius: 20px;
+  background: var(--sec-surface);
+  box-shadow: var(--sh-soft);
+  border-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.skill-card:hover {
+  box-shadow: var(--sh-lift);
+  transform: translatey(-4px);
+}
+
+.skill-card-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  border-width: 0;
+}
+
+.skill-accent-bar {
+  width: 6px;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--sec-accent);
+  flex-shrink: 0;
+}
+
+.skill-info {
+  flex: 1;
+}
+
+.skill-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 0 0 4px 0;
+  color: var(--sec-ink);
+}
+
+.skill-count {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--sec-muted);
+}
+
+.skill-toggle-btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-width: 0;
+  background: transparent;
+  color: var(--sec-accent);
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.skill-toggle-btn:hover {
+  background: color-mix(in srgb, var(--sec-accent) 12%, transparent);
+  color: var(--sec-accent);
+}
+
+.skill-toggle-btn:focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+.skill-items {
+  padding: 0;
+  border-width: 0;
+}
+
+.skill-items-grid {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-chip {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-width: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--sec-accent) 10%, transparent);
+  color: var(--sec-accent);
+  padding: 7px 16px;
+}
+
+.skill-items[hidden] {
+  display: none;
+}
+
+.skill-items[data-open="true"] {
+  display: block;
+  animation: skill-items-open 0.35s ease;
+}
+
+@keyframes skill-items-open {
+  from { opacity: 0; transform: translatey(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card:hover {
+    box-shadow: var(--sh-soft);
+    transform: none;
+  }
+  .skill-items[data-open="true"] {
+    animation: none;
+  }
+}
